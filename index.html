@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kickoff Edge</title>
+<meta name="description" content="Football match predictions from a Poisson goals model: win chances, likely scores, top matches and where to bet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#"><span class="ball">⚽</span> Kickoff<b>Edge</b></a>
+    <nav>
+      <a href="#picks">Picks</a><a href="#matches">Matches</a><a href="#predictor">Predictor</a>
+      <a href="#rankings">Rankings</a><a href="#bookmakers">Where to bet</a><a href="#accuracy">Accuracy</a>
+    </nav>
+    <button id="theme" class="icon-btn" aria-label="Toggle theme">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Data-driven football predictions</h1>
+    <p>Win chances, most likely scores and the matches worth watching across Europe's top five leagues. The numbers come from a goals model fitted to real results.</p>
+    <div id="status" class="status">Loading fixtures…</div>
+    <div class="chips" id="leagues"></div>
+  </section>
+
+  <section id="picks">
+    <h2>Top picks</h2>
+    <div class="picks" id="pickCards"></div>
+  </section>
+
+  <section id="matches">
+    <div class="sec-head">
+      <h2>Upcoming matches</h2>
+      <select id="sort" aria-label="Sort matches">
+        <option value="best">Best matches first</option>
+        <option value="date">By kickoff</option>
+        <option value="conf">Most confident first</option>
+      </select>
+    </div>
+    <div id="fixtures" class="fixtures"></div>
+  </section>
+
+  <section id="predictor">
+    <h2>Match predictor</h2>
+    <p class="muted">Pick any two teams from the same league. Enter a bookmaker's odds to see whether the price offers value.</p>
+    <div class="card pred">
+      <div class="pred-pick">
+        <label>League<select id="pLeague"></select></label>
+        <label>Home<select id="pHome"></select></label>
+        <label>Away<select id="pAway"></select></label>
+      </div>
+      <div id="pOut"></div>
+    </div>
+  </section>
+
+  <section id="rankings">
+    <div class="sec-head">
+      <h2>Power rankings</h2>
+      <select id="rLeague" aria-label="League"></select>
+    </div>
+    <p class="muted">Rating 100 = an average team in that league. Attack is goals scored relative to average and defence is goals kept out, both adjusted for opponent strength.</p>
+    <div class="card table-wrap"><table id="rTable"></table></div>
+  </section>
+
+  <section id="bookmakers">
+    <h2>Where to bet</h2>
+    <p class="muted">UK-licensed sites, grouped by what each does best. We are not affiliated with any of them and none paid to be listed. Odds differ between sites, so always compare prices before you bet.</p>
+    <div class="books" id="books"></div>
+    <div class="card tips">
+      <h3>Getting the best price</h3>
+      <ul>
+        <li><b>Compare odds.</b> The same bet can pay 10–20% more at one site than another. Over a season, the price you get matters more than which site you use.</li>
+        <li><b>Exchanges beat bookmakers on price.</b> Betfair and Smarkets take a small commission on winnings instead of building a margin into the odds.</li>
+        <li><b>Look for value, not winners.</b> A bet is only worth it when the odds pay more than the true chance justifies. The predictor above calculates this for you.</li>
+        <li><b>Check the licence.</b> Only use sites licensed by the UK Gambling Commission (or your country's regulator).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="accuracy">
+    <h2>How accurate is this?</h2>
+    <p class="muted">Walk-forward test on this season's results: each match was predicted using only results from before kickoff. The baseline always predicts last season's home/draw/away frequencies.</p>
+    <div class="card table-wrap"><table id="aTable"><tr><td>Running backtest…</td></tr></table></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="rg"><b>18+ only. Please gamble responsibly.</b> These are model estimates, not guarantees. Football is unpredictable, and even a 60% favourite loses 4 times in 10. Never bet more than you can afford to lose. For free, confidential support, contact <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware</a> or the National Gambling Helpline on 0808 8020 133, or self-exclude from every UK site with <a href="https://www.gamstop.co.uk" target="_blank" rel="noopener">GAMSTOP</a>.</p>
+    <p class="muted small">Fixture and result data: <a href="https://github.com/openfootball/football.json" target="_blank" rel="noopener">openfootball/football.json</a> (public domain). Model: Poisson with Dixon-Coles correction and time-decay weighting.</p>
+  </div>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
