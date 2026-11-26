@@ -131,8 +131,23 @@ footer { border-top: 1px solid var(--border); padding: 24px 0 40px; margin-top: 
 }
 @media (max-width: 560px) {
   .pred-pick { grid-template-columns: 1fr; }
-  .value-row { grid-template-columns: 1fr 70px 70px; }
-  .value-row .ev { grid-column: 1 / -1; }
-  nav { display: none; }
-  .top-in { gap: 8px; } .logo { margin-right: auto; }
+  .value-row { grid-template-columns: 1fr 44px 92px; column-gap: 10px; }
+  .value-row .ev { grid-column: 1 / -1; font-size: 13px; margin-top: -2px; }
+  .value-row .ev.muted, .value-row.small .ev { display: none; } /* show the edge line only once odds are typed */
+  .value-row input::placeholder { font-size: 13px; }
+  /* header: logo + buttons on row 1, swipeable section menu on row 2 */
+  .top-in { flex-wrap: wrap; height: auto; padding-top: 10px; gap: 8px; }
+  .logo { margin-right: auto; }
+  nav { order: 3; flex: 0 0 100%; margin: 0 -16px; padding: 0 12px 8px; }
+  nav a { padding: 5px 10px; font-size: 13px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
+  html { scroll-padding-top: 104px; }
+  /* 16px stops iOS zooming into inputs */
+  select, input { font-size: 16px; }
+  .sec-head select { flex: 1 1 100%; }
+  /* rankings: drop the decorative bar column */
+  #rTable th:nth-child(4), #rTable td:nth-child(4) { display: none; }
+  th, td { padding: 9px 8px; }
+  .hero { padding-top: 24px; }
+  section { padding: 22px 0; }
+  .pick .big { font-size: 26px; }
 }
