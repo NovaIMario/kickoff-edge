@@ -21,7 +21,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 70px; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, system-ui, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
 a { color: var(--accent); }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 .muted { color: var(--muted); } .small { font-size: 13px; }
@@ -34,6 +34,8 @@ a { color: var(--accent); }
 nav { display: flex; gap: 4px; overflow-x: auto; flex: 1; scrollbar-width: none; }
 nav a { color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; font-weight: 500; white-space: nowrap; font-size: 14px; }
 nav a:hover { color: var(--text); background: var(--surface-2); }
+.lang-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); height: 36px; padding: 0 12px; border-radius: 10px; cursor: pointer; font: 600 13px Inter, "PingFang SC", "Microsoft YaHei", sans-serif; flex: none; min-width: 52px; }
+.lang-btn:hover, .icon-btn:hover { border-color: var(--accent); }
 .icon-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); width: 36px; height: 36px; border-radius: 10px; cursor: pointer; font-size: 16px; flex: none; }
 
 section { padding: 28px 0; }
@@ -132,5 +134,5 @@ footer { border-top: 1px solid var(--border); padding: 24px 0 40px; margin-top: 
   .value-row { grid-template-columns: 1fr 70px 70px; }
   .value-row .ev { grid-column: 1 / -1; }
   nav { display: none; }
-  .top-in { justify-content: space-between; }
+  .top-in { gap: 8px; } .logo { margin-right: auto; }
 }
