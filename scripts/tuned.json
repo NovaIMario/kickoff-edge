@@ -1,0 +1,10 @@
+{
+  "halfLife": 270,
+  "shrink": 3,
+  "wGoals": 0.35,
+  "promoted": -0.2,
+  "rho": -0.06,
+  "wModel": 0,
+  "iters": 40,
+  "stretch": 1.25
+}

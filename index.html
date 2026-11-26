@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kickoff Edge</title>
-<meta name="description" content="Football match predictions from a Poisson goals model: win chances, likely scores, top matches and where to bet.">
+<meta name="description" content="Football predictions for Europe's top five leagues: win chances, likely scores, value bets and the best bookmaker prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -15,8 +15,9 @@
   <div class="wrap top-in">
     <a class="logo" href="#"><span class="ball">⚽</span> Kickoff<b>Edge</b></a>
     <nav>
-      <a href="#picks" data-i18n="nav.picks">Picks</a><a href="#matches" data-i18n="nav.matches">Matches</a><a href="#predictor" data-i18n="nav.predictor">Predictor</a>
-      <a href="#rankings" data-i18n="nav.rankings">Rankings</a><a href="#bookmakers" data-i18n="nav.books">Where to bet</a><a href="#accuracy" data-i18n="nav.accuracy">Accuracy</a>
+      <a href="#picks" data-i18n="nav.picks">Picks</a><a href="#value" data-i18n="nav.value">Value bets</a><a href="#matches" data-i18n="nav.matches">Matches</a>
+      <a href="#predictor" data-i18n="nav.predictor">Predictor</a><a href="#rankings" data-i18n="nav.rankings">Rankings</a>
+      <a href="#bookmakers" data-i18n="nav.books">Where to bet</a><a href="#accuracy" data-i18n="nav.accuracy">Accuracy</a>
     </nav>
     <button id="lang" class="lang-btn" aria-label="切换到中文">中文</button>
     <button id="theme" class="icon-btn" aria-label="Toggle theme">◐</button>
@@ -26,8 +27,8 @@
 <main class="wrap">
   <section class="hero">
     <h1 data-i18n="hero.title">Data-driven football predictions</h1>
-    <p data-i18n="hero.text">Win chances, most likely scores and the matches worth watching across Europe's top five leagues. The numbers come from a goals model fitted to real results.</p>
-    <div id="status" class="status" data-i18n="loading">Loading fixtures…</div>
+    <p data-i18n="hero.text"></p>
+    <div id="status" class="status" data-i18n="loading">Loading predictions…</div>
     <div class="chips" id="leagues"></div>
   </section>
 
@@ -36,11 +37,22 @@
     <div class="picks" id="pickCards"></div>
   </section>
 
+  <section id="value">
+    <h2 data-i18n="value.title">Value bets</h2>
+    <p class="muted" data-i18n="value.text"></p>
+    <div id="valueList"></div>
+    <div class="card explain">
+      <h3 data-i18n="value.dogTitle">Should you back the underdog because it pays more?</h3>
+      <p id="dogText"></p>
+    </div>
+  </section>
+
   <section id="matches">
     <div class="sec-head">
       <h2 data-i18n="matches.title">Upcoming matches</h2>
       <select id="sort" aria-label="Sort matches">
         <option value="best" data-i18n="sort.best">Best matches first</option>
+        <option value="value" data-i18n="sort.value">Value bets first</option>
         <option value="date" data-i18n="sort.date">By kickoff</option>
         <option value="conf" data-i18n="sort.conf">Most confident first</option>
       </select>
@@ -50,7 +62,7 @@
 
   <section id="predictor">
     <h2 data-i18n="pred.title">Match predictor</h2>
-    <p class="muted" data-i18n="pred.text">Pick any two teams from the same league. Enter a bookmaker's odds to see whether the price offers value.</p>
+    <p class="muted" data-i18n="pred.text"></p>
     <div class="card pred">
       <div class="pred-pick">
         <label><span data-i18n="pred.league">League</span><select id="pLeague"></select></label>
@@ -66,36 +78,38 @@
       <h2 data-i18n="rank.title">Power rankings</h2>
       <select id="rLeague" aria-label="League"></select>
     </div>
-    <p class="muted" data-i18n="rank.text">Rating 100 = an average team in that league. Attack is goals scored relative to average and defence is goals kept out, both adjusted for opponent strength.</p>
+    <p class="muted" data-i18n="rank.text"></p>
     <div class="card table-wrap"><table id="rTable"></table></div>
   </section>
 
   <section id="bookmakers">
     <h2 data-i18n="books.title">Where to bet</h2>
-    <p class="muted" data-i18n="books.text">UK-licensed sites, grouped by what each does best. We are not affiliated with any of them and none paid to be listed. Odds differ between sites, so always compare prices before you bet.</p>
+    <p class="muted" data-i18n="books.text"></p>
+    <div class="card table-wrap"><table id="bookTable"></table></div>
     <div class="books" id="books"></div>
     <div class="card tips">
       <h3 data-i18n="tips.title">Getting the best price</h3>
-      <ul data-i18n="tips.list">
-        <li><b>Compare odds.</b> The same bet can pay 10–20% more at one site than another. Over a season, the price you get matters more than which site you use.</li>
-        <li><b>Exchanges beat bookmakers on price.</b> Betfair and Smarkets take a small commission on winnings instead of building a margin into the odds.</li>
-        <li><b>Look for value, not winners.</b> A bet is only worth it when the odds pay more than the true chance justifies. The predictor above calculates this for you.</li>
-        <li><b>Check the licence.</b> Only use sites licensed by the UK Gambling Commission (or your country's regulator).</li>
-      </ul>
+      <ul data-i18n="tips.list"></ul>
     </div>
   </section>
 
   <section id="accuracy">
     <h2 data-i18n="acc.title">How accurate is this?</h2>
-    <p class="muted" data-i18n="acc.text">Walk-forward test on this season's results: each match was predicted using only results from before kickoff. The baseline always predicts last season's home/draw/away frequencies.</p>
-    <div class="card table-wrap"><table id="aTable"><tr><td data-i18n="acc.running">Running backtest…</td></tr></table></div>
+    <p class="muted" data-i18n="acc.text"></p>
+    <h3 data-i18n="acc.forecastTitle">Forecast accuracy</h3>
+    <div class="card table-wrap"><table id="aTable"></table></div>
+    <h3 data-i18n="acc.strategyTitle">Betting strategies tested</h3>
+    <p class="muted small" data-i18n="acc.strategyText"></p>
+    <div class="card table-wrap"><table id="sTable"></table></div>
+    <h3 data-i18n="acc.calTitle">Calibration</h3>
+    <div class="card table-wrap"><table id="cTable"></table></div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p class="rg" data-i18n="footer.rg"><b>18+ only. Please gamble responsibly.</b> These are model estimates, not guarantees. Football is unpredictable, and even a 60% favourite loses 4 times in 10. Never bet more than you can afford to lose. For free, confidential support, contact <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware</a> or the National Gambling Helpline on 0808 8020 133, or self-exclude from every UK site with <a href="https://www.gamstop.co.uk" target="_blank" rel="noopener">GAMSTOP</a>.</p>
-    <p class="muted small" data-i18n="footer.src">Fixture and result data: <a href="https://github.com/openfootball/football.json" target="_blank" rel="noopener">openfootball/football.json</a> (public domain). Model: Poisson with Dixon-Coles correction and time-decay weighting.</p>
+    <p class="rg" data-i18n="footer.rg"></p>
+    <p class="muted small" data-i18n="footer.src"></p>
   </div>
 </footer>
 <script type="module" src="js/app.js"></script>
